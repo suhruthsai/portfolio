@@ -17,7 +17,7 @@ export default function Contact() {
 
   const channels = [
     github && { label: "GitHub", value: github.replace("https://", ""), href: github },
-    linkedin && { label: "LinkedIn", value: linkedin.replace(/^https:\/\/(www\.)?/, ""), href: linkedin },
+    linkedin && { label: "LinkedIn", value: linkedin.replace(/^https:\/\/(www\.)?/, "").replace(/\/$/, ""), href: linkedin },
     resume && { label: "Résumé", value: "Open PDF", href: resume },
   ].filter(Boolean) as { label: string; value: string; href: string }[];
 
@@ -31,14 +31,19 @@ export default function Contact() {
 
         <div className="contact-grid">
           <div className="contact-mail">
-            {email ? (
+            <p className="dim">
+              Open to AI/ML internships and full-time roles from 2027.{" "}
+              {email ? "Email is the fastest way to reach me." : "The fastest way to reach me is GitHub."}
+            </p>
+            {email && (
               <>
-                <p className="mono dim">Email</p>
-                <p className="mail-addr">{email}</p>
-                <button className="btn" onClick={copy}>{copied ? "Copied ✓" : "Copy address"}</button>
+                <p className="mono dim mail-label">Email</p>
+                <a className="mail-addr" href={`mailto:${email}`}>{email}</a>
+                <div className="mail-actions">
+                  <a className="btn btn-solid" href={`mailto:${email}`}>Email me</a>
+                  <button className="btn" onClick={copy} aria-live="polite">{copied ? "Copied ✓" : "Copy address"}</button>
+                </div>
               </>
-            ) : (
-              <p className="dim">Open to AI/ML internships and full-time roles from 2027. The fastest way to reach me is GitHub.</p>
             )}
           </div>
           <ul className="contact-links">

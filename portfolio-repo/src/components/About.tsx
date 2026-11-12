@@ -1,7 +1,7 @@
 // About: a large statement whose words light up as you scroll through it.
 import { useEffect, useRef } from "react";
 import gsap from "gsap";
-import { profile, projects } from "../data/profile";
+import { profile, stats } from "../data/profile";
 
 export default function About() {
   const ref = useRef<HTMLElement>(null);
@@ -28,9 +28,9 @@ export default function About() {
           {profile.about.split(" ").map((w, i) => <span className="w" key={i}>{w} </span>)}
         </p>
         <dl className="about-stats">
-          <div><dt className="mono">Projects built</dt><dd>{String(projects.length).padStart(2, "0")}</dd></div>
-          <div><dt className="mono">SIH 2026 rank</dt><dd>Top 50</dd></div>
-          <div><dt className="mono">Graduating</dt><dd>2027</dd></div>
+          {stats.map((s) => (
+            <div key={s.label}><dt className="mono">{s.label}</dt><dd>{s.value}</dd></div>
+          ))}
         </dl>
       </div>
     </section>

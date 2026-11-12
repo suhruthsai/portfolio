@@ -317,7 +317,7 @@ export default function Portrait({ src, ready, alt }: Props) {
       // ── loop ────────────────────────────────────────────────
       const clock = new THREE.Clock();
       const tagPos = new THREE.Vector3();
-      let raf = 0;
+      let raf = 0, onScreen = true;
       const tick = () => {
         const t = clock.getElapsedTime();
         pUni.uTime.value = t;
@@ -341,12 +341,20 @@ export default function Portrait({ src, ready, alt }: Props) {
           tagRef.current.style.transform = `translate(${px.toFixed(1)}px, ${py.toFixed(1)}px) translate(-50%, -100%)`;
           tagRef.current.style.opacity = String(phUni.uLine.value);
         }
-        raf = requestAnimationFrame(tick);
+        raf = onScreen ? requestAnimationFrame(tick) : 0;
       };
       tick();
 
+      // stop rendering while the hero is scrolled out of view (saves battery on phones)
+      const io = new IntersectionObserver(([entry]) => {
+        onScreen = entry.isIntersecting;
+        if (onScreen && !raf) raf = requestAnimationFrame(tick);
+      });
+      io.observe(mount);
+
       cleanup = () => {
         cancelAnimationFrame(raf);
+        io.disconnect();
         ro.disconnect();
         window.removeEventListener("pointermove", onMove);
         geo.dispose(); tex.dispose(); glowTex.dispose(); glowMat.dispose();
@@ -366,7 +374,17 @@ export default function Portrait({ src, ready, alt }: Props) {
   }, [ready]);
 
   return (
-    <div className="portrait" data-hover role="img" aria-label={alt} onClick={() => api.current?.rebuild()}>
+    <div
+      className="portrait"
+      data-hover
+      role="button"
+      tabIndex={0}
+      aria-label={`${alt}. Press to rebuild the digital twin.`}
+      onClick={() => api.current?.rebuild()}
+      onKeyDown={(e) => {
+        if (e.key === "Enter" || e.key === " ") { e.preventDefault(); api.current?.rebuild(); }
+      }}
+    >
       <div className="portrait-gl" ref={mountRef} />
       {fallback && <img className="portrait-fallback" src={src} alt="" />}
 

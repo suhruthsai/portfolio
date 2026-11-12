@@ -2,7 +2,7 @@
 // as you scroll; on phones it falls back to a vertical stack.
 import { useEffect, useRef } from "react";
 import gsap from "gsap";
-import { projects } from "../data/profile";
+import { projects, projectAnchor } from "../data/profile";
 
 export default function Work() {
   const ref = useRef<HTMLElement>(null);
@@ -17,6 +17,7 @@ export default function Work() {
         x: () => -dist(),
         ease: "none",
         scrollTrigger: {
+          id: "work-track", // the hero's proof links look this up to reach a card
           trigger: ref.current,
           start: "top top",
           end: () => "+=" + dist(),
@@ -45,25 +46,36 @@ export default function Work() {
 
       <div className="work-track" ref={track}>
         {projects.map((p, i) => (
-          <article className="card" key={p.code} data-hover>
-            <div className="card-top mono">
-              <span>{String(i + 1).padStart(2, "0")} / {String(projects.length).padStart(2, "0")}</span>
-              <span className="card-status">{p.status}</span>
-            </div>
-            <div className="card-code">{p.code}</div>
-            <h3>{p.name}</h3>
-            <p className="card-kind mono">{p.kind}</p>
-            <p className="card-sum">{p.summary}</p>
-            <p className="card-detail">{p.detail}</p>
-            <div className="card-foot">
-              {p.team && <span className="mono">{p.team}</span>}
-              {p.link && (
-                <a className="card-link mono" href={p.link} target="_blank" rel="noopener">
-                  View code ↗
-                </a>
-              )}
-            </div>
-          </article>
+          <div className="project" key={p.code} id={projectAnchor(p.code)}>
+            {p.image && (
+              <figure className="shot">
+                <img src={p.image} alt={p.imageAlt ?? `Screenshot of ${p.name}`} loading="lazy" decoding="async" width={1600} height={1000} />
+              </figure>
+            )}
+            <article className="card" data-hover>
+              <div className="card-top mono">
+                <span>{String(i + 1).padStart(2, "0")} / {String(projects.length).padStart(2, "0")}</span>
+                <span className="card-status">{p.status}</span>
+              </div>
+              <div className="card-main">
+                <div className="card-code">{p.code}</div>
+                <h3>{p.name}</h3>
+                <p className="card-kind mono">{p.kind}</p>
+                <p className="card-sum">{p.summary}</p>
+              </div>
+              <ul className="card-points">
+                {p.points.map((pt) => <li key={pt}>{pt}</li>)}
+              </ul>
+              <div className="card-foot">
+                {p.team && <span className="mono">{p.team}</span>}
+                {p.link && (
+                  <a className="card-link mono" href={p.link} target="_blank" rel="noopener">
+                    View code ↗
+                  </a>
+                )}
+              </div>
+            </article>
+          </div>
         ))}
       </div>
     </section>
