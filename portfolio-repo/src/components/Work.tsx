@@ -2,7 +2,11 @@
 // as you scroll; on phones it falls back to a vertical stack.
 import { useEffect, useRef } from "react";
 import gsap from "gsap";
-import { projects, projectAnchor } from "../data/profile";
+import { projects, projectAnchor, type Project } from "../data/profile";
+
+const shot = (p: Project) => (
+  <img src={p.image} alt={p.imageAlt ?? `Screenshot of ${p.name}`} loading="lazy" decoding="async" width={1600} height={1000} />
+);
 
 export default function Work() {
   const ref = useRef<HTMLElement>(null);
@@ -49,7 +53,12 @@ export default function Work() {
           <div className="project" key={p.code} id={projectAnchor(p.code)}>
             {p.image && (
               <figure className="shot">
-                <img src={p.image} alt={p.imageAlt ?? `Screenshot of ${p.name}`} loading="lazy" decoding="async" width={1600} height={1000} />
+                {p.demo ? (
+                  <a href={p.demo} target="_blank" rel="noopener" aria-label={`Open live demo of ${p.name}`}>
+                    {shot(p)}
+                    <span className="shot-demo mono">Open live demo ↗</span>
+                  </a>
+                ) : shot(p)}
               </figure>
             )}
             <article className="card" data-hover>
@@ -68,11 +77,18 @@ export default function Work() {
               </ul>
               <div className="card-foot">
                 {p.team && <span className="mono">{p.team}</span>}
-                {p.link && (
-                  <a className="card-link mono" href={p.link} target="_blank" rel="noopener">
-                    View code ↗
-                  </a>
-                )}
+                <span className="card-links">
+                  {p.demo && (
+                    <a className="card-link card-demo mono" href={p.demo} target="_blank" rel="noopener" aria-label={`Live demo of ${p.name}`}>
+                      Live demo ↗
+                    </a>
+                  )}
+                  {p.link && (
+                    <a className="card-link mono" href={p.link} target="_blank" rel="noopener">
+                      View code ↗
+                    </a>
+                  )}
+                </span>
               </div>
             </article>
           </div>

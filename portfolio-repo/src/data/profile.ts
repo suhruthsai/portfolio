@@ -12,10 +12,10 @@ export const profile = {
   fullName: "K. Suhruth Sai",
   initials: "KSS",
   role: "AI/ML Engineer",
-  tagline: "I build digital twins and multi-agent AI systems.",
+  tagline: "I build multi-agent AI, digital twins and tools people can try.",
   photo: portrait, // background-removed portrait: replace src/assets/portrait.webp
   location: "Hyderabad, India",
-  status: "Open to AI/ML internships & 2027 roles",
+  status: "Internships from Jan 2027 · Full-time from May 2027",
 
   links: {
     github: "https://github.com/suhruthsai",
@@ -25,7 +25,7 @@ export const profile = {
   },
 
   about:
-    "I'm an Information Technology student at MVSR Engineering College who likes problems where software meets the physical world. I turn real places and machines into live 3D digital twins, and I build teams of AI agents that search, reason, critique and write together. Hackathons are where I do my best work: fast, with a team, against a real problem.",
+    "I'm a final-year Information Technology student at MVSR Engineering College who likes problems where software meets the physical world. I turn real places and machines into live 3D digital twins, and I build AI agents that check their own work: every claim traced to a source, and no answer when the evidence is weak. Hackathons are where I do my best work: fast, with a team, against a real problem.",
 };
 
 // the three figures under the About statement
@@ -37,9 +37,9 @@ export const stats = [
 
 // the three results under the hero buttons; each one jumps to its project card (by project code)
 export const proof = [
-  { value: "96.5%", label: "Faults caught in tests, with 0 false alarms", name: "GarudaTwin", code: "SIH26054" },
-  { value: "3D", label: "Live digital twin of my college campus", name: "CampusSphere", code: "CS-10" },
-  { value: "6", label: "AI agents that search, critique and write", name: "MARA", code: "MARA" },
+  { value: "50+", label: "Students have tried my live 3D campus twin", name: "CampusSphere", code: "CS-10" },
+  { value: "98%", label: "Medical search hit rate on my tests, up from 62%", name: "MARA", code: "MARA" },
+  { value: "96.5%", label: "Engine faults caught in simulation, 0 false alarms", name: "GarudaTwin", code: "SIH26054" },
 ];
 
 // id of a project's card in the Work section
@@ -49,20 +49,20 @@ export const services = [
   {
     title: "Multi-Agent AI",
     blurb:
-      "Pipelines of specialised LLM agents that plan, search, critique and write, with confidence-gated loops, retrieval and knowledge graphs underneath.",
-    tags: ["LangGraph", "LangChain", "RAG", "Groq · Llama 3.3", "ChromaDB", "BM25", "NetworkX", "FastAPI", "WebSockets"],
+      "Teams of LLM agents that search, critique, write and verify: hybrid retrieval underneath, a source behind every sentence, and a refusal when the evidence is weak.",
+    tags: ["LangGraph", "LangChain", "RAG", "Hybrid search", "Tool calling", "Groq", "ChromaDB", "BM25", "FastAPI", "WebSockets"],
   },
   {
     title: "Digital Twins",
     blurb:
       "Live 3D replicas of real systems: a GPS-anchored campus that runs on the real timetable, and an aero engine whose health is diagnosed in real time.",
-    tags: ["Three.js", "React Three Fiber", "React", "Zustand", "Node.js", "Socket.IO", "CAN bus", "SQLAlchemy"],
+    tags: ["Three.js", "React Three Fiber", "React", "Zustand", "Node.js", "Socket.IO", "CAN bus", "PostgreSQL"],
   },
   {
     title: "Applied ML & NLP",
     blurb:
-      "Models tested honestly, on held-out data against simple baselines with calibrated uncertainty, plus OCR and NLP that turn messy documents into structured data.",
-    tags: ["XGBoost", "scikit-learn", "PyTorch", "SHAP", "Conformal prediction", "Tesseract OCR", "Streamlit"],
+      "Models tested honestly, on held-out data against simple baselines with calibrated uncertainty, plus evaluation sets that show whether a search or an AI answer is any good.",
+    tags: ["XGBoost", "scikit-learn", "PyTorch", "SHAP", "Conformal prediction", "RAG evaluation", "Pytest"],
   },
 ];
 
@@ -75,11 +75,46 @@ export type Project = {
   status: string;
   team?: string;
   link?: string;
+  demo?: string; // public live demo, shown as the main button
   image?: string; // screenshot in public/shots/, 16:10 (1600×1000 WebP)
   imageAlt?: string;
 };
 
 export const projects: Project[] = [
+  {
+    code: "CS-10",
+    name: "CampusSphere",
+    kind: "React · Three.js · FastAPI · PostgreSQL · scikit-learn · Groq",
+    summary: "A live 3D twin of my college with its student services built in, tried by 50+ students.",
+    points: [
+      "Every building at its real GPS position, with live weather and class markers from the real timetable, on 300+ FastAPI endpoints.",
+      "Mitra, a voice guide in English, Hindi and Telugu, answers from official college documents and walks you to the right office.",
+      "Ask Mitra for a certificate in plain words: she checks the college records, and nothing is sent until the student confirms.",
+      "A gradient-boosting model forecasts class attendance with calibrated 80% ranges to flag full rooms (simulated history).",
+    ],
+    status: "Live demo",
+    team: "Built solo · team: M. Ritesh, V. Chanti · guide: D. Muninder",
+    demo: "https://campus-sphere-tau-seven.vercel.app/",
+    link: "https://github.com/suhruthsai/campusSphere",
+    image: "shots/campussphere.webp",
+    imageAlt: "CampusSphere live demo: 3D twin of the MVSR Engineering College campus by day, with Mitra, the AI campus guide, open for a question",
+  },
+  {
+    code: "MARA",
+    name: "Medical Research Assistant",
+    kind: "LangGraph · ChromaDB · BM25 · FastAPI · Next.js",
+    summary: "Six agents that answer diabetes and asthma questions from 2,000 research papers, with a source for every sentence.",
+    points: [
+      "A verifier removes sentences the papers don't support and matches every number to the source text.",
+      "Declines to answer when the evidence is weak: it needs 3 papers, at least 1 of them a trial or systematic review.",
+      "Hybrid search with medical synonyms finds a right paper in the top 8 for 98% of 87 test questions; keywords alone, 62%.",
+      "34,000+ searchable passages, papers graded by study design, and 92 automated tests.",
+    ],
+    status: "Agentic RAG",
+    link: "https://github.com/suhruthsai/mara",
+    image: "shots/mara.webp",
+    imageAlt: "MARA: a question box, and an example answer sentence beside the highlighted text of the systematic review that supports it",
+  },
   {
     code: "SIH26054",
     name: "GarudaTwin",
@@ -98,36 +133,21 @@ export const projects: Project[] = [
     imageAlt: "GarudaTwin ground station: 3D model of the Rotax 915 iS engine with cylinder 3 flagged for a misfire, next to live sensor readings",
   },
   {
-    code: "CS-10",
-    name: "CampusSphere",
-    kind: "React · Three.js · FastAPI · scikit-learn · Groq",
-    summary: "A 3D digital twin of MVSR Engineering College with the college's student services built into it.",
+    code: "HEALTH",
+    name: "HurtBeat",
+    kind: "React 19 · TypeScript · FastAPI · Alembic · Playwright",
+    summary: "A symptom tracker that turns a month of entries into one page a patient can take to their doctor.",
     points: [
-      "Every building at its real GPS position, with live weather and class markers driven by the real timetable (468 classes a week).",
-      "Certificate requests move desk to desk through real approval chains on the 3D map and end in a QR-verifiable PDF.",
-      "Mitra, a talking 3D guide, answers in English, Hindi or Telugu and walks you to the right office along the real paths.",
-      "A scikit-learn model forecasts next week's room use with calibrated 80% ranges, tested against non-ML baselines.",
+      "Works offline: entries wait on the device and sync once the connection returns, without ever saving twice.",
+      "Tap where it hurts on a body map. Fixed rules, not AI, prompt people to seek care for signs like chest pain.",
+      "An optional AI summary for the doctor writes only the words; the app supplies every number and date.",
+      "451 automated tests, including accessibility scans in a real browser, run on every push.",
     ],
-    status: "Major project",
-    team: "Built solo · team: M. Ritesh, V. Chanti · guide: D. Muninder",
-    link: "https://github.com/suhruthsai/campusSphere",
-    image: "shots/campussphere.webp",
-    imageAlt: "CampusSphere: night-time 3D twin of the MVSR Engineering College campus with lit walkways and buildings",
-  },
-  {
-    code: "MARA",
-    name: "Multi-Agent Research Assistant",
-    kind: "LangGraph · Groq Llama 3.3 · FastAPI · Next.js",
-    summary: "Six AI agents that plan, search, critique and write a literature review, then suggest new hypotheses.",
-    points: [
-      "A LangGraph pipeline (planner → search → critic → synthesis → writer → hypothesis) that goes back to search when confidence is below 0.75.",
-      "Searches Semantic Scholar, arXiv, OpenAlex and CrossRef in parallel, removes duplicates and ranks the results with BM25.",
-      "Upload PDFs for per-paper analysis and cross-paper comparison, explore a knowledge graph of papers and topics, and watch the agents work live over WebSockets.",
-    ],
-    status: "Agentic AI",
-    link: "https://github.com/suhruthsai/multi-agent-research-assistant",
-    image: "shots/mara.webp",
-    imageAlt: "MARA start page: research search box with its hybrid retrieval, six agents, full-text PDFs and knowledge graph features",
+    status: "Hiring task",
+    team: "Directed and verified by me · coded with Claude Code",
+    link: "https://github.com/suhruthsai/hurtbeat",
+    image: "shots/hurtbeat.webp",
+    imageAlt: "HurtBeat dashboard: symptom form with a body map, a 30-day severity chart and plain-language insights",
   },
   {
     code: "SIH26130",
@@ -143,21 +163,6 @@ export const projects: Project[] = [
     link: "https://github.com/suhruthsai/AnumatiOne",
     image: "shots/anumatione.webp",
     imageAlt: "AnumatiOne approval journey: five-phase dependency graph of state clearances with the critical path and bottlenecks marked",
-  },
-  {
-    code: "DEET",
-    name: "DEET Smart Registration",
-    kind: "OCR · NLP · Python · Streamlit",
-    summary: "An AI résumé parser for Telangana's Digital Employment Exchange (DEET).",
-    points: [
-      "Reads PDF and image résumés with Tesseract OCR, then extracts contact details, skills, education and experience with pattern-based NLP rules.",
-      "Flags suspicious entries such as invalid phone numbers or emails, and scores résumé completeness from 0 to 100.",
-      "Editable preview, optional voice input and a JSON payload in the DEET API format. Its built-in test extracts 94% of fields correctly (47 of 50).",
-    ],
-    status: "Hackathon",
-    link: "https://github.com/suhruthsai/hackathon",
-    image: "shots/deet.webp",
-    imageAlt: "DEET Smart Registration accuracy evaluation: 94% overall field accuracy, 47 of 50 fields correct",
   },
 ];
 
@@ -196,7 +201,7 @@ export const timeline = [
     when: "2023 — 2027",
     title: "B.Tech, Information Technology",
     place: "MVSR Engineering College, Hyderabad",
-    text: "CGPA 7.5. Major project: CampusSphere. Certified in Oracle Agentic AI Foundations, AWS Foundations of Prompt Engineering, Anthropic AI Fluency and Claude Code 101.",
+    text: "CGPA 8.1. Major project: CampusSphere. Certified in Oracle Agentic AI Foundations, AWS Foundations of Prompt Engineering, Anthropic AI Fluency and Claude Code 101.",
   },
   {
     when: "2021 — 2023",

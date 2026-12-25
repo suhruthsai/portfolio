@@ -32,7 +32,7 @@ export default function Contact() {
         <div className="contact-grid">
           <div className="contact-mail">
             <p className="dim">
-              Open to AI/ML internships and full-time roles from 2027.{" "}
+              Free for remote or on-site internships from January 2027, and full-time from May 2027.{" "}
               {email ? "Email is the fastest way to reach me." : "The fastest way to reach me is GitHub."}
             </p>
             {email && (

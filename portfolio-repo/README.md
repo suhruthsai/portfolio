@@ -25,6 +25,8 @@ All content lives in **`src/data/profile.ts`**: name, links, the hero's proof ro
 Each `proof` item links to a project card by its `code`, so keep the code in sync if you rename a project.
 Empty values (such as `resume`) are hidden automatically.
 
+A project with a `demo` URL gets a **Live demo** button on its card and on its screenshot.
+
 Each project has a one-line `summary` and 3–4 `points`. Keep each point to about 150 characters: on desktop the
 Work section is pinned to the screen, and longer cards stop fitting on 1280×720 laptops.
 

@@ -106,6 +106,7 @@ html.menu-open { overflow: hidden; }
   .nav-time { margin-left: auto; }
   .nav-toggle { display: inline-block; }
 }
+@media (max-width: 480px) { .nav-time { display: none; } .nav-toggle { margin-left: auto; } }
 @media (min-width: 901px) { .nav-sheet { display: none !important; } }
 
 .hover-swap { position: relative; overflow: hidden; display: inline-block; height: 1.3em; color: var(--dim); }
@@ -293,6 +294,11 @@ html.menu-open { overflow: hidden; }
 .card-foot { grid-column: 1 / -1; margin-top: 22px; padding-top: 18px; border-top: 1px dashed var(--line); display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; color: var(--dim); }
 .card-link { color: var(--amber); }
 .card-link:hover { text-decoration: underline; }
+.card-links { display: flex; align-items: center; gap: 18px; margin-left: auto; }
+.card-demo { background: var(--amber); color: var(--bg); padding: 8px 14px; border-radius: 999px; }
+.card-foot > .mono { font-size: .66rem; }
+.shot a { position: relative; display: block; height: 100%; }
+.shot-demo { position: absolute; right: 16px; bottom: 16px; background: var(--amber); color: var(--bg); padding: 11px 18px; border-radius: 999px; box-shadow: 0 6px 24px rgba(0, 0, 0, .45); }
 @media (min-width: 900px) and (prefers-reduced-motion: no-preference) {
   .work { padding-block: 100px 48px; }
   .work .sec-head { margin-bottom: 24px; }
@@ -320,7 +326,8 @@ html.menu-open { overflow: hidden; }
   .card-foot { margin-top: 24px; }
 }
 
-/* journey */
+/* journey: items wait 40px to the right before sliding in; clip so they never widen the page */
+.journey { overflow-x: clip; }
 .tl { position: relative; max-width: 960px; }
 .tl-list { list-style: none; margin: 0; padding: 0; }
 .tl-line { position: absolute; left: 180px; top: 8px; bottom: 8px; width: 2px; background: var(--line); }
